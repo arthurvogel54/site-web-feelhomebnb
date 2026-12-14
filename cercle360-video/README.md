@@ -1,7 +1,7 @@
 # Le Cercle 360 — vidéo explicative
 
 Club partenaires gratuit d'easyVirtual.tours (franchise VGL 360 · Nancy·Metz et Narbonne·Carcassonne).
-Remotion (React + TypeScript), 30 i/s, 75 s, sous-titres incrustés.
+Remotion (React + TypeScript), 30 i/s, 75 s, voix off de Camille synchronisée au mot près, musique originale.
 
 | Composition | Format | Sortie |
 | --- | --- | --- |
@@ -25,5 +25,11 @@ npm run render        # rend les deux formats dans out/
 - `easybear-<pose>.png` : easyBear par pose — `victoire`, `allonge`, `camera360`, `pouce`, `montre`.
   **Seule la pose `camera360` est présente aujourd'hui** : les autres poses l'utilisent en attendant.
   Déposer les PNG manquants sous ces noms exacts suffit, sans toucher au code (affichés sans déformation).
-- `music.mp3` (optionnel) : piste libre de droits, ajoutée automatiquement avec fondu d'entrée et de sortie.
+- `voiceover.mp3` : voix off (ElevenLabs, voix « Camille – Content Creator »). Synchro dans `src/vo.ts`
+  (alignement forcé texte/voix) : chaque phrase est posée dans sa scène, les apparitions à l'écran
+  sont calées sur les mots (`voCue`).
+- `music.mp3` + `sfx.mp3` : musique originale libre de droits et bruitages, composés par
+  `scripts/compose_music.py` (repères dans `scripts/cues-cercle360.json`). La musique baisse
+  automatiquement sous la voix, avec fondus d'entrée et de sortie.
+- Sous-titres incrustés : désactivés (`SHOW_SUBTITLES` dans `src/Cercle360Explainer.tsx`).
 - `fonts/` : Montserrat (Google Fonts, licence OFL), chargée en local pour un rendu sans réseau.

@@ -3,6 +3,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Bear, Card, Icon, IconName, Pastille, Reveal, useLayout } from "../components/kit";
 import { COLORS, FONT } from "../theme";
 import { sec } from "../timings";
+import { voCue } from "../vo";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -48,16 +49,16 @@ export const S6Espace: React.FC = () => {
               </div>
               {/* tuiles */}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: sq ? 14 : 22 }}>
-                <Tile icon="star" label="Niveau" value={<span style={{ fontSize: fs * 1.05 }}>Ambassadeur</span>} at={sec(1)} fs={fs} />
-                <Tile icon="share" label="Recommandations" value={count(12, sec(1.3))} at={sec(1.2)} fs={fs} />
-                <Tile icon="check" label="Clients signés" value={count(4, sec(1.5))} at={sec(1.4)} fs={fs} />
-                <Tile icon="gift" label="Avoirs" value={count(3, sec(1.7))} at={sec(1.6)} fs={fs} />
+                <Tile icon="star" label="Niveau" value={<span style={{ fontSize: fs * 1.05 }}>Ambassadeur</span>} at={voCue("espace", "niveau") - 4} fs={fs} />
+                <Tile icon="share" label="Recommandations" value={count(12, voCue("espace", "recommandations"))} at={voCue("espace", "recommandations") - 4} fs={fs} />
+                <Tile icon="check" label="Clients signés" value={count(4, voCue("espace", "clients"))} at={voCue("espace", "clients") - 4} fs={fs} />
+                <Tile icon="gift" label="Avoirs" value={count(3, voCue("espace", "signés") + 4)} at={voCue("espace", "signés")} fs={fs} />
               </div>
               {/* liens */}
               <div style={{ display: "flex", gap: 18, marginTop: sq ? 24 : 32 }}>
                 {[
-                  { t: "Kit de communication", at: sec(4.8), icon: "doc" as IconName },
-                  { t: "Annuaire des membres", at: sec(6.2), icon: "users" as IconName },
+                  { t: "Kit de communication", at: voCue("espace", "kit"), icon: "doc" as IconName },
+                  { t: "Annuaire des membres", at: voCue("espace", "l'annuaire"), icon: "users" as IconName },
                 ].map((l) => (
                   <div key={l.t} style={{ display: "flex", alignItems: "center", gap: 12, border: `3px solid ${arrow(l.at) > 0.5 ? COLORS.orange : COLORS.line}`, borderRadius: 16, padding: `${fs * 0.45}px ${fs * 0.8}px`, fontFamily: FONT, fontWeight: 800, fontSize: fs * 0.8, color: COLORS.text, position: "relative" }}>
                     <Icon name={l.icon} size={fs} color={COLORS.orange} /> {l.t}

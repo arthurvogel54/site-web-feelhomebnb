@@ -1,0 +1,50 @@
+{
+ "total": 75.0,
+ "scenes": {
+  "constat": {
+   "start": 6
+  },
+  "marque": {
+   "start": 14
+  },
+  "collectivites": {
+   "start": 32
+  },
+  "outro": {
+   "start": 68
+  }
+ },
+ "cuts": [
+  {
+   "id": "constat",
+   "t": 6
+  },
+  {
+   "id": "marque",
+   "t": 14
+  },
+  {
+   "id": "metiers",
+   "t": 24
+  },
+  {
+   "id": "etapes",
+   "t": 32
+  },
+  {
+   "id": "espace",
+   "t": 52
+  },
+  {
+   "id": "niveaux",
+   "t": 62
+  },
+  {
+   "id": "outro",
+   "t": 68
+  }
+ ],
+ "hits": {
+  "oneScan": 62
+ }
+}

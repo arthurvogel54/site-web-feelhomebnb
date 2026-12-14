@@ -3,6 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { Bear, Card, IconName, Pastille, Reveal, Title, useLayout } from "../components/kit";
 import { COLORS, FONT } from "../theme";
 import { sec } from "../timings";
+import { voCue } from "../vo";
 
 const METIERS: { icon: IconName; title: string; lines: string[] }[] = [
   { icon: "home", title: "Immobilier", lines: ["Visites virtuelles 360°", "Plans 2D"] },
@@ -33,7 +34,7 @@ export const S4Metiers: React.FC = () => {
         }}
       >
         {METIERS.map((m, i) => (
-          <Reveal key={m.title} at={sec(0.5 + i * 0.9)} dx={sq ? 0 : 260} dy={sq ? 60 : 0}>
+          <Reveal key={m.title} at={voCue("metiers", ["l'immobilier", "rénovation", "lieux"][i]) - 4} dx={sq ? 0 : 260} dy={sq ? 60 : 0}>
             <Card style={{ width: sq ? 680 : 440, padding: sq ? "22px 28px" : "40px 38px", display: "flex", flexDirection: sq ? "row" : "column", gap: sq ? 24 : 26, alignItems: sq ? "center" : "flex-start" }}>
               <Pastille icon={m.icon} size={sq ? 76 : 96} />
               <div>
@@ -49,7 +50,7 @@ export const S4Metiers: React.FC = () => {
         ))}
       </div>
       <div style={{ position: "absolute", right: sq ? 40 : 80, bottom: sq ? 150 : 150 }}>
-        <Bear pose="camera360" size={sq ? 300 : 440} enterAt={sec(3.4)} from="right" />
+        <Bear pose="camera360" size={sq ? 300 : 440} enterAt={voCue("metiers", "public")} from="right" />
       </div>
     </AbsoluteFill>
   );
