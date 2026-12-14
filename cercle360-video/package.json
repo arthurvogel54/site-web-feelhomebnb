@@ -1,0 +1,27 @@
+{
+  "name": "cercle360-video",
+  "version": "1.0.0",
+  "description": "Vidéo explicative « Le Cercle 360 » — club partenaires easyVirtual.tours",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render:16x9": "remotion render Cercle360Explainer out/cercle360-16x9.mp4 --codec=h264 --crf=18",
+    "render:1x1": "remotion render Cercle360Explainer-1x1 out/cercle360-1x1.mp4 --codec=h264 --crf=18",
+    "render": "npm run render:16x9 && npm run render:1x1",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.536",
+    "@remotion/cli": "^4.0.536",
+    "@remotion/google-fonts": "^4.0.536",
+    "@remotion/renderer": "^4.0.536",
+    "@remotion/transitions": "^4.0.536",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "remotion": "^4.0.536"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,38 @@
+LE CERCLE 360 — Texte de voix off (synchronisé scène par scène)
+Durée totale : 75 s · 1 phrase de sous-titre = 1 réplique · temps en secondes depuis le début de la vidéo
+
+[000.0–006.0] 1. Accroche
+  000.6s → 002.8s   Vous recommandez déjà des pros autour de vous.
+  003.0s → 005.6s   Et si ça vous rapportait ?
+
+[006.0–014.0] 2. Le constat
+  006.4s → 009.6s   Agents immobiliers, architectes, lieux recevant du public :
+  009.8s → 013.6s   vos clients ont besoin de visites 360°, de plans ou de relevés BIM.
+
+[014.0–024.0] 3. La promesse : 100 % gratuit
+  014.3s → 017.6s   Le Cercle 360, c'est le club partenaires d'easyVirtual.tours.
+  017.8s → 019.6s   Et il est 100 % gratuit.
+  019.8s → 023.6s   Pas de cotisation, pas d'obligation, pas d'engagement : juste des avantages.
+
+[024.0–032.0] 4. Nos 3 métiers
+  024.4s → 028.2s   Trois métiers : l'immobilier, la rénovation et le BIM,
+  028.4s → 031.6s   et les lieux recevant du public.
+
+[032.0–052.0] 5. Comment ça marche, en 4 étapes
+  032.3s → 036.6s   Vous rejoignez le club et recevez votre code partenaire.
+  037.2s → 041.6s   Vous recommandez, avec votre code ou depuis votre espace.
+  042.2s → 046.6s   Vous suivez chaque recommandation, jusqu'à la contrepartie.
+  047.2s → 051.6s   Votre contact a −10 % sur sa première prestation, vous êtes récompensé.
+
+[052.0–062.0] 6. L'espace membre
+  052.3s → 056.8s   Tout se suit dans votre espace membre : niveau, recommandations, clients signés.
+  057.0s → 061.6s   Avec un kit de communication et l'annuaire des membres.
+
+[062.0–068.0] 7. Les niveaux
+  062.3s → 067.6s   Plus vous recommandez, plus vous montez de niveau.
+
+[068.0–075.0] 8. Appel à l'action
+  068.4s → 071.8s   Rejoignez le Cercle 360. Gratuit, sans engagement.
+  072.0s → 074.6s   Rendez-vous sur easyvirtual.tours.
+
+Ton : direct, concret, chaleureux. Débit posé (~150 mots/min).
