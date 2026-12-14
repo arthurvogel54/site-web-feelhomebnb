@@ -16,6 +16,9 @@ import { S8Cta } from "./scenes/S8Cta";
 import { COLORS, FONT, FPS } from "./theme";
 import { CAPTIONS, SCENES, sceneFrames, sceneStart, TOTAL_FRAMES, TRANSITION } from "./timings";
 
+/** sous-titres incrustés désactivés : la voix off porte le message (passer à true pour les réafficher) */
+const SHOW_SUBTITLES = false;
+
 const COMPONENTS = [S1Accroche, S2Constat, S3Gratuit, S4Metiers, S5Etapes, S6Espace, S7Niveaux, S8Cta];
 
 // transition à la sortie de chaque scène (nette, 12 frames)
@@ -107,7 +110,7 @@ export const Cercle360Explainer: React.FC = () => (
         );
       })}
     </TransitionSeries>
-    <Subtitles />
+    {SHOW_SUBTITLES && <Subtitles />}
     <Music />
   </AbsoluteFill>
 );
