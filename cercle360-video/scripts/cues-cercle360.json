@@ -1,50 +1,54 @@
 {
- "total": 75.0,
+ "total": 74.0,
  "scenes": {
   "constat": {
-   "start": 6
+   "start": 6.5
   },
   "marque": {
-   "start": 14
+   "start": 15.0
   },
   "collectivites": {
-   "start": 32
+   "start": 38.5
   },
   "outro": {
-   "start": 68
+   "start": 66.5
   }
  },
  "cuts": [
   {
    "id": "constat",
-   "t": 6
+   "t": 6.5
   },
   {
    "id": "marque",
-   "t": 14
+   "t": 15.0
+  },
+  {
+   "id": "gains",
+   "t": 24.5
   },
   {
    "id": "metiers",
-   "t": 24
+   "t": 32.0
   },
   {
    "id": "etapes",
-   "t": 32
+   "t": 38.5
   },
   {
-   "id": "espace",
-   "t": 52
+   "id": "site",
+   "t": 52.5
   },
   {
    "id": "niveaux",
-   "t": 62
+   "t": 61.0
   },
   {
    "id": "outro",
-   "t": 68
+   "t": 66.5
   }
  ],
  "hits": {
-  "oneScan": 62
+  "oneScan": 61.0
  }
 }

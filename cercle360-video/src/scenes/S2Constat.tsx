@@ -1,46 +1,45 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
-import { Accent, Card, IconName, Pastille, Reveal, Title, useLayout } from "../components/kit";
+import { Card, Frame, IconName, Illu, Pastille, Reveal, useLayout } from "../components/kit";
 import { COLORS, FONT } from "../theme";
-import { sec } from "../timings";
+import { SCENES } from "../timings";
 import { voCue } from "../vo";
 
-const PROFILS: { icon: IconName; label: string }[] = [
-  { icon: "home", label: "Agents immobiliers" },
-  { icon: "compass", label: "Architectes & maîtres d'œuvre" },
-  { icon: "building", label: "Lieux recevant du public" },
+const PROFILS: { icon: IconName; label: string; who: string; needs: [string, string][] }[] = [
+  { icon: "home", label: "Agents immobiliers", who: "Agences, mandataires, diagnostiqueurs", needs: [["Visites 360°", "visites"], ["Plans 2D", "plans"]] },
+  { icon: "compass", label: "Architectes & maîtres d'œuvre", who: "Rénovation, aménagement, bâtiment", needs: [["Relevés BIM", "relevés"], ["Plans", "plans"]] },
+  { icon: "building", label: "Lieux recevant du public", who: "Hôtels, mairies, écoles, commerces", needs: [["Visites 360°", "visites"], ["Plans", "plans"]] },
 ];
+const CUES = ["Agents", "architectes", "lieux"];
 
-/** 2. Le constat — trois pastilles qui apparaissent l'une après l'autre */
+/** 2. Le constat — trois profils, trois besoins */
 export const S2Constat: React.FC = () => {
-  const { sq, u } = useLayout();
+  const { sq } = useLayout();
   return (
-    <AbsoluteFill style={{ background: COLORS.bg2, alignItems: "center", justifyContent: "center", paddingBottom: sq ? 130 : 120 }}>
-      <div style={{ display: "flex", flexDirection: sq ? "column" : "row", gap: sq ? 18 : 26, marginBottom: sq ? 50 : 80 }}>
+    <Frame bg="white" index={2} total={SCENES.length} kicker="Vos clients" title={<>Vos clients ont besoin <span style={{ color: COLORS.orange }}>de nous</span></>}>
+      <div style={{ display: "grid", gridTemplateColumns: sq ? "1fr" : "repeat(3, 1fr)", gap: sq ? 18 : 36, height: "100%" }}>
         {PROFILS.map((p, i) => (
-          <Reveal key={p.label} at={voCue("constat", ["Agents", "architectes", "lieux"][i]) - 3} dy={50}>
-            <Card style={{ display: "flex", alignItems: "center", gap: 22, padding: sq ? "20px 30px" : "22px 30px", width: sq ? 720 : undefined }}>
-              <Pastille icon={p.icon} size={sq ? 64 : 70} />
-              <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: sq ? 32 : 31, color: COLORS.text, whiteSpace: "nowrap" }}>{p.label}</div>
+          <Reveal key={p.label} at={voCue("constat", CUES[i]) - 4} dy={50} style={{ height: "100%" }}>
+            <Card style={{ height: "100%", padding: sq ? "20px 26px" : "44px 40px", display: "flex", flexDirection: sq ? "row" : "column", alignItems: sq ? "center" : "flex-start", gap: sq ? 22 : 0 }}>
+              {sq && <Pastille icon={p.icon} size={74} />}
+              {!sq && <Illu icon={p.icon} size={120} style={{ width: "100%", height: 230, flexShrink: 0 }} />}
+              <div style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
+                <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: sq ? 30 : 38, color: COLORS.text, marginTop: sq ? 0 : 28, lineHeight: 1.1 }}>{p.label}</div>
+                <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: sq ? 20 : 24, color: COLORS.muted, marginTop: 8 }}>{p.who}</div>
+                <div style={{ marginTop: sq ? 12 : "auto", paddingTop: sq ? 0 : 24, borderTop: sq ? "none" : `2px solid ${COLORS.line}` }}>
+                  {!sq && <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 18, letterSpacing: "0.14em", textTransform: "uppercase", color: COLORS.muted, marginBottom: 14 }}>Leur besoin</div>}
+                  <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                    {p.needs.map(([n, c]) => (
+                      <Reveal key={n} at={voCue("constat", c) - 2} dy={14}>
+                        <div style={{ background: COLORS.orange, color: COLORS.white, borderRadius: 999, padding: sq ? "6px 16px" : "10px 22px", fontFamily: FONT, fontWeight: 800, fontSize: sq ? 20 : 26 }}>{n}</div>
+                      </Reveal>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </Card>
           </Reveal>
         ))}
       </div>
-      <div style={{ textAlign: "center", width: sq ? 1000 : 1500 }}>
-        <Reveal at={voCue("constat", "vos")}>
-          <Title size={sq ? 43 : 66}>Chaque semaine, vous croisez des clients</Title>
-        </Reveal>
-        <Reveal at={voCue("constat", "visites") - 4} style={{ marginTop: 10 }}>
-          <Title size={sq ? 43 : 66}>
-            qui ont besoin de <Accent>visites 360°</Accent>,
-          </Title>
-        </Reveal>
-        <Reveal at={voCue("constat", "plans") - 4} style={{ marginTop: 10 }}>
-          <Title size={sq ? 43 : 66}>
-            de <Accent>plans</Accent> ou de <Accent>relevés BIM</Accent>.
-          </Title>
-        </Reveal>
-      </div>
-    </AbsoluteFill>
+    </Frame>
   );
 };

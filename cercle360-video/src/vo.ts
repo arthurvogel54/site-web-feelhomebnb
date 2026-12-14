@@ -11,71 +11,87 @@ export const VO_FILE = "voiceover.mp3";
 export const VO_LINES: VoLine[] = [
  {
   "scene": "accroche",
-  "text": "Vous recommandez déjà des pros autour de vous.",
-  "at": 0.5,
-  "from": 0.04,
-  "to": 2.04,
+  "text": "Vous recommandez déjà des pros à vos clients.",
+  "at": 0.4,
+  "from": 0.03,
+  "to": 2.09,
   "words": [
    {
     "w": "Vous",
-    "t": 0.53
+    "t": 0.43
    },
    {
     "w": "recommandez",
-    "t": 0.7
+    "t": 0.6
    },
    {
     "w": "déjà",
-    "t": 1.17
+    "t": 1.08
    },
    {
     "w": "des",
-    "t": 1.55
+    "t": 1.46
    },
    {
     "w": "pros",
-    "t": 1.74
+    "t": 1.66
    },
    {
-    "w": "autour",
-    "t": 1.95
+    "w": "à",
+    "t": 1.84
    },
    {
-    "w": "de",
-    "t": 2.14
+    "w": "vos",
+    "t": 1.91
    },
    {
-    "w": "vous",
-    "t": 2.23
+    "w": "clients",
+    "t": 2.06
    }
   ]
  },
  {
   "scene": "accroche",
-  "text": "Et si ça vous rapportait ?",
-  "at": 2.8,
-  "from": 2.36,
-  "to": 3.42,
+  "text": "Et si chaque recommandation vous rapportait jusqu'à 500 euros ?",
+  "at": 2.75,
+  "from": 2.38,
+  "to": 5.32,
   "words": [
    {
     "w": "Et",
-    "t": 2.83
+    "t": 2.78
    },
    {
     "w": "si",
-    "t": 2.9
+    "t": 2.85
    },
    {
-    "w": "ça",
-    "t": 3.05
+    "w": "chaque",
+    "t": 3.06
+   },
+   {
+    "w": "recommandation",
+    "t": 3.37
    },
    {
     "w": "vous",
-    "t": 3.2
+    "t": 3.99
    },
    {
     "w": "rapportait",
-    "t": 3.31
+    "t": 4.12
+   },
+   {
+    "w": "jusqu'à",
+    "t": 4.5
+   },
+   {
+    "w": "500",
+    "t": 4.83
+   },
+   {
+    "w": "euros",
+    "t": 5.32
    }
   ]
  },
@@ -83,8 +99,8 @@ export const VO_LINES: VoLine[] = [
   "scene": "constat",
   "text": "Agents immobiliers, architectes, lieux recevant du public :",
   "at": 0.4,
-  "from": 3.75,
-  "to": 6.74,
+  "from": 5.7,
+  "to": 8.76,
   "words": [
    {
     "w": "Agents",
@@ -92,486 +108,515 @@ export const VO_LINES: VoLine[] = [
    },
    {
     "w": "immobiliers",
-    "t": 0.71
+    "t": 0.69
    },
    {
     "w": "architectes",
-    "t": 1.44
+    "t": 1.43
    },
    {
     "w": "lieux",
-    "t": 2.22
+    "t": 2.3
    },
    {
     "w": "recevant",
-    "t": 2.42
+    "t": 2.49
    },
    {
     "w": "du",
-    "t": 2.76
+    "t": 2.84
    },
    {
     "w": "public",
-    "t": 2.93
+    "t": 2.99
    }
   ]
  },
  {
   "scene": "constat",
   "text": "vos clients ont besoin de visites 360°, de plans ou de relevés BIM.",
-  "at": 3.6,
-  "from": 7.0,
-  "to": 11.11,
+  "at": 3.75,
+  "from": 9.06,
+  "to": 13.25,
   "words": [
    {
     "w": "vos",
-    "t": 3.63
+    "t": 3.78
    },
    {
     "w": "clients",
-    "t": 3.81
+    "t": 3.9
    },
    {
     "w": "ont",
-    "t": 4.14
+    "t": 4.16
    },
    {
     "w": "besoin",
-    "t": 4.19
+    "t": 4.25
    },
    {
     "w": "de",
-    "t": 4.42
+    "t": 4.52
    },
    {
     "w": "visites",
-    "t": 4.53
+    "t": 4.62
    },
    {
     "w": "360",
-    "t": 5.0
+    "t": 5.12
    },
    {
     "w": "de",
-    "t": 6.28
+    "t": 6.45
    },
    {
     "w": "plans",
-    "t": 6.46
+    "t": 6.62
    },
    {
     "w": "ou",
-    "t": 6.81
+    "t": 6.87
    },
    {
     "w": "de",
-    "t": 6.85
+    "t": 7.02
    },
    {
     "w": "relevés",
-    "t": 7.03
+    "t": 7.22
    },
    {
     "w": "BIM",
-    "t": 7.31
+    "t": 7.51
    }
   ]
  },
  {
   "scene": "gratuit",
   "text": "Le Cercle 360, c'est le club partenaires d'easyVirtual.tours.",
-  "at": 0.2,
-  "from": 11.43,
-  "to": 15.38,
+  "at": 0.4,
+  "from": 13.58,
+  "to": 17.5,
   "words": [
    {
     "w": "Le",
-    "t": 0.23
+    "t": 0.43
    },
    {
     "w": "Cercle",
-    "t": 0.33
-   },
-   {
-    "w": "360",
-    "t": 0.74
-   },
-   {
-    "w": "c'est",
-    "t": 1.7
-   },
-   {
-    "w": "le",
-    "t": 1.87
-   },
-   {
-    "w": "club",
-    "t": 2.06
-   },
-   {
-    "w": "partenaires",
-    "t": 2.4
-   },
-   {
-    "w": "d'easyVirtual.tours",
-    "t": 2.97
-   }
-  ]
- },
- {
-  "scene": "gratuit",
-  "text": "Et il est 100 % gratuit.",
-  "at": 4.35,
-  "from": 15.62,
-  "to": 17.05,
-  "words": [
-   {
-    "w": "Et",
-    "t": 4.38
-   },
-   {
-    "w": "il",
-    "t": 4.46
-   },
-   {
-    "w": "est",
-    "t": 4.6
-   },
-   {
-    "w": "100",
-    "t": 4.68
-   },
-   {
-    "w": "%",
-    "t": 5.07
-   },
-   {
-    "w": "gratuit",
-    "t": 5.34
-   }
-  ]
- },
- {
-  "scene": "gratuit",
-  "text": "Pas de cotisation, pas d'obligation, pas d'engagement : juste des avantages.",
-  "at": 5.9,
-  "from": 17.37,
-  "to": 21.36,
-  "words": [
-   {
-    "w": "Pas",
-    "t": 5.93
-   },
-   {
-    "w": "de",
-    "t": 5.93
-   },
-   {
-    "w": "cotisation",
-    "t": 6.07
-   },
-   {
-    "w": "pas",
-    "t": 6.91
-   },
-   {
-    "w": "d'obligation",
-    "t": 7.02
-   },
-   {
-    "w": "pas",
-    "t": 7.89
-   },
-   {
-    "w": "d'engagement",
-    "t": 7.96
-   },
-   {
-    "w": "juste",
-    "t": 8.78
-   },
-   {
-    "w": "des",
-    "t": 9.17
-   },
-   {
-    "w": "avantages",
-    "t": 9.3
-   }
-  ]
- },
- {
-  "scene": "metiers",
-  "text": "Trois métiers : l'immobilier, la rénovation et le BIM,",
-  "at": 0.5,
-  "from": 21.7,
-  "to": 24.86,
-  "words": [
-   {
-    "w": "Trois",
     "t": 0.53
    },
    {
-    "w": "métiers",
-    "t": 0.74
+    "w": "360",
+    "t": 0.89
    },
    {
-    "w": "l'immobilier",
-    "t": 1.44
-   },
-   {
-    "w": "la",
-    "t": 2.22
-   },
-   {
-    "w": "rénovation",
-    "t": 2.32
-   },
-   {
-    "w": "et",
-    "t": 2.97
+    "w": "c'est",
+    "t": 1.89
    },
    {
     "w": "le",
-    "t": 3.09
+    "t": 2.07
    },
    {
-    "w": "BIM",
-    "t": 3.19
+    "w": "club",
+    "t": 2.29
+   },
+   {
+    "w": "partenaires",
+    "t": 2.54
+   },
+   {
+    "w": "d'easyVirtual.tours",
+    "t": 3.14
+   }
+  ]
+ },
+ {
+  "scene": "gratuit",
+  "text": "Cent pour cent gratuit : pas de cotisation, pas d'obligation, pas d'engagement.",
+  "at": 4.6,
+  "from": 17.8,
+  "to": 21.83,
+  "words": [
+   {
+    "w": "Cent",
+    "t": 4.63
+   },
+   {
+    "w": "pour",
+    "t": 4.93
+   },
+   {
+    "w": "cent",
+    "t": 5.04
+   },
+   {
+    "w": "gratuit",
+    "t": 5.19
+   },
+   {
+    "w": "pas",
+    "t": 5.92
+   },
+   {
+    "w": "de",
+    "t": 5.96
+   },
+   {
+    "w": "cotisation",
+    "t": 6.04
+   },
+   {
+    "w": "pas",
+    "t": 6.93
+   },
+   {
+    "w": "d'obligation",
+    "t": 7.04
+   },
+   {
+    "w": "pas",
+    "t": 7.96
+   },
+   {
+    "w": "d'engagement",
+    "t": 8.02
+   }
+  ]
+ },
+ {
+  "scene": "gains",
+  "text": "Vous gagnez jusqu'à 500 euros.",
+  "at": 0.4,
+  "from": 22.24,
+  "to": 23.7,
+  "words": [
+   {
+    "w": "Vous",
+    "t": 0.43
+   },
+   {
+    "w": "gagnez",
+    "t": 0.56
+   },
+   {
+    "w": "jusqu'à",
+    "t": 0.69
+   },
+   {
+    "w": "500",
+    "t": 1.04
+   },
+   {
+    "w": "euros",
+    "t": 1.5
+   }
+  ]
+ },
+ {
+  "scene": "gains",
+  "text": "Et votre contact économise 10 % sur sa première prestation.",
+  "at": 2.1,
+  "from": 23.89,
+  "to": 26.89,
+  "words": [
+   {
+    "w": "Et",
+    "t": 2.13
+   },
+   {
+    "w": "votre",
+    "t": 2.19
+   },
+   {
+    "w": "contact",
+    "t": 2.46
+   },
+   {
+    "w": "économise",
+    "t": 2.82
+   },
+   {
+    "w": "10",
+    "t": 3.46
+   },
+   {
+    "w": "%",
+    "t": 3.6
+   },
+   {
+    "w": "sur",
+    "t": 3.93
+   },
+   {
+    "w": "sa",
+    "t": 4.04
+   },
+   {
+    "w": "première",
+    "t": 4.24
+   },
+   {
+    "w": "prestation",
+    "t": 4.49
+   }
+  ]
+ },
+ {
+  "scene": "gains",
+  "text": "Tout le monde y gagne.",
+  "at": 5.4,
+  "from": 27.2,
+  "to": 28.04,
+  "words": [
+   {
+    "w": "Tout",
+    "t": 5.43
+   },
+   {
+    "w": "le",
+    "t": 5.78
+   },
+   {
+    "w": "monde",
+    "t": 5.78
+   },
+   {
+    "w": "y",
+    "t": 5.78
+   },
+   {
+    "w": "gagne",
+    "t": 5.81
    }
   ]
  },
  {
   "scene": "metiers",
-  "text": "et les lieux recevant du public.",
-  "at": 3.8,
-  "from": 25.01,
-  "to": 26.23,
+  "text": "Nos trois métiers : l'immobilier, la rénovation et le BIM, et les lieux recevant du public.",
+  "at": 0.4,
+  "from": 28.36,
+  "to": 33.22,
   "words": [
    {
-    "w": "et",
-    "t": 3.83
+    "w": "Nos",
+    "t": 0.43
    },
    {
-    "w": "les",
+    "w": "trois",
+    "t": 0.57
+   },
+   {
+    "w": "métiers",
+    "t": 0.78
+   },
+   {
+    "w": "l'immobilier",
+    "t": 1.5
+   },
+   {
+    "w": "la",
+    "t": 2.29
+   },
+   {
+    "w": "rénovation",
+    "t": 2.4
+   },
+   {
+    "w": "et",
+    "t": 3.05
+   },
+   {
+    "w": "le",
+    "t": 3.17
+   },
+   {
+    "w": "BIM",
+    "t": 3.26
+   },
+   {
+    "w": "et",
     "t": 3.93
    },
    {
+    "w": "les",
+    "t": 3.98
+   },
+   {
     "w": "lieux",
-    "t": 4.05
+    "t": 4.11
    },
    {
     "w": "recevant",
-    "t": 4.23
+    "t": 4.33
    },
    {
     "w": "du",
-    "t": 4.55
+    "t": 4.67
    },
    {
     "w": "public",
-    "t": 4.7
+    "t": 4.83
    }
   ]
  },
  {
   "scene": "etapes",
   "text": "Vous rejoignez le club et recevez votre code partenaire.",
-  "at": 0.3,
-  "from": 26.74,
-  "to": 29.18,
+  "at": 0.6,
+  "from": 33.62,
+  "to": 36.13,
   "words": [
    {
     "w": "Vous",
-    "t": 0.33
+    "t": 0.63
    },
    {
     "w": "rejoignez",
-    "t": 0.47
+    "t": 0.76
    },
    {
     "w": "le",
-    "t": 0.96
+    "t": 1.18
    },
    {
     "w": "club",
-    "t": 1.03
+    "t": 1.37
    },
    {
     "w": "et",
-    "t": 1.28
+    "t": 1.62
    },
    {
     "w": "recevez",
-    "t": 1.36
+    "t": 1.71
    },
    {
     "w": "votre",
-    "t": 1.72
+    "t": 2.06
    },
    {
     "w": "code",
-    "t": 2.02
+    "t": 2.38
    },
    {
     "w": "partenaire",
-    "t": 2.2
+    "t": 2.56
    }
   ]
  },
  {
   "scene": "etapes",
-  "text": "Vous recommandez, avec votre code ou depuis votre espace.",
-  "at": 5.3,
-  "from": 29.58,
-  "to": 32.37,
+  "text": "Vous recommandez un contact, en partageant votre code.",
+  "at": 4.0,
+  "from": 36.5,
+  "to": 38.83,
   "words": [
    {
     "w": "Vous",
-    "t": 5.33
+    "t": 4.03
    },
    {
     "w": "recommandez",
-    "t": 5.45
+    "t": 4.12
    },
    {
-    "w": "avec",
-    "t": 6.18
-   },
-   {
-    "w": "votre",
-    "t": 6.35
-   },
-   {
-    "w": "code",
-    "t": 6.72
-   },
-   {
-    "w": "ou",
-    "t": 7.07
-   },
-   {
-    "w": "depuis",
-    "t": 7.12
-   },
-   {
-    "w": "votre",
-    "t": 7.38
-   },
-   {
-    "w": "espace",
-    "t": 7.61
-   }
-  ]
- },
- {
-  "scene": "etapes",
-  "text": "Vous suivez chaque recommandation, jusqu'à la contrepartie.",
-  "at": 10.3,
-  "from": 32.73,
-  "to": 35.56,
-  "words": [
-   {
-    "w": "Vous",
-    "t": 10.33
-   },
-   {
-    "w": "suivez",
-    "t": 10.42
-   },
-   {
-    "w": "chaque",
-    "t": 10.76
-   },
-   {
-    "w": "recommandation",
-    "t": 11.12
-   },
-   {
-    "w": "jusqu'à",
-    "t": 11.93
-   },
-   {
-    "w": "la",
-    "t": 12.35
-   },
-   {
-    "w": "contrepartie",
-    "t": 12.42
-   }
-  ]
- },
- {
-  "scene": "etapes",
-  "text": "Votre contact a moins 10 % sur sa première prestation, et vous êtes récompensé.",
-  "at": 15.3,
-  "from": 35.87,
-  "to": 39.8,
-  "words": [
-   {
-    "w": "Votre",
-    "t": 15.33
+    "w": "un",
+    "t": 4.52
    },
    {
     "w": "contact",
-    "t": 15.57
+    "t": 4.64
    },
    {
-    "w": "a",
-    "t": 15.96
+    "w": "en",
+    "t": 5.23
    },
    {
-    "w": "moins",
-    "t": 16.06
+    "w": "partageant",
+    "t": 5.36
    },
    {
-    "w": "10",
-    "t": 16.24
+    "w": "votre",
+    "t": 5.72
    },
    {
-    "w": "%",
-    "t": 16.45
-   },
-   {
-    "w": "sur",
-    "t": 16.75
-   },
-   {
-    "w": "sa",
-    "t": 16.88
-   },
-   {
-    "w": "première",
-    "t": 17.06
-   },
-   {
-    "w": "prestation",
-    "t": 17.33
-   },
-   {
-    "w": "et",
-    "t": 18.21
-   },
-   {
-    "w": "vous",
-    "t": 18.29
-   },
-   {
-    "w": "êtes",
-    "t": 18.44
-   },
-   {
-    "w": "récompensé",
-    "t": 18.62
+    "w": "code",
+    "t": 6.03
    }
   ]
  },
  {
-  "scene": "espace",
-  "text": "Tout se suit dans votre espace membre : niveau, recommandations, clients signés.",
+  "scene": "etapes",
+  "text": "Vous suivez son avancement, jusqu'à la signature.",
+  "at": 7.4,
+  "from": 39.15,
+  "to": 41.49,
+  "words": [
+   {
+    "w": "Vous",
+    "t": 7.43
+   },
+   {
+    "w": "suivez",
+    "t": 7.49
+   },
+   {
+    "w": "son",
+    "t": 7.83
+   },
+   {
+    "w": "avancement",
+    "t": 8.06
+   },
+   {
+    "w": "jusqu'à",
+    "t": 8.63
+   },
+   {
+    "w": "la",
+    "t": 9.01
+   },
+   {
+    "w": "signature",
+    "t": 9.12
+   }
+  ]
+ },
+ {
+  "scene": "etapes",
+  "text": "Et vous êtes récompensé.",
+  "at": 10.8,
+  "from": 41.73,
+  "to": 43.0,
+  "words": [
+   {
+    "w": "Et",
+    "t": 10.83
+   },
+   {
+    "w": "vous",
+    "t": 10.91
+   },
+   {
+    "w": "êtes",
+    "t": 11.09
+   },
+   {
+    "w": "récompensé",
+    "t": 11.38
+   }
+  ]
+ },
+ {
+  "scene": "site",
+  "text": "Tout se passe sur notre site : votre espace membre, vos recommandations, vos gains et votre kit de communication.",
   "at": 0.4,
-  "from": 40.27,
-  "to": 44.16,
+  "from": 43.39,
+  "to": 49.06,
   "words": [
    {
     "w": "Tout",
@@ -579,97 +624,80 @@ export const VO_LINES: VoLine[] = [
    },
    {
     "w": "se",
-    "t": 0.54
+    "t": 0.51
    },
    {
-    "w": "suit",
+    "w": "passe",
     "t": 0.7
    },
    {
-    "w": "dans",
-    "t": 0.84
+    "w": "sur",
+    "t": 0.9
+   },
+   {
+    "w": "notre",
+    "t": 0.96
+   },
+   {
+    "w": "site",
+    "t": 1.23
    },
    {
     "w": "votre",
-    "t": 1.02
+    "t": 1.85
    },
    {
     "w": "espace",
-    "t": 1.15
+    "t": 2.03
    },
    {
     "w": "membre",
-    "t": 1.48
+    "t": 2.33
    },
    {
-    "w": "niveau",
-    "t": 2.11
+    "w": "vos",
+    "t": 2.92
    },
    {
     "w": "recommandations",
-    "t": 2.67
+    "t": 3.1
    },
    {
-    "w": "clients",
-    "t": 3.55
+    "w": "vos",
+    "t": 4.1
    },
    {
-    "w": "signés",
-    "t": 3.84
-   }
-  ]
- },
- {
-  "scene": "espace",
-  "text": "Avec un kit de communication et l'annuaire des membres.",
-  "at": 4.6,
-  "from": 44.38,
-  "to": 46.89,
-  "words": [
-   {
-    "w": "Avec",
-    "t": 4.63
-   },
-   {
-    "w": "un",
-    "t": 4.91
-   },
-   {
-    "w": "kit",
-    "t": 5.08
-   },
-   {
-    "w": "de",
-    "t": 5.26
-   },
-   {
-    "w": "communication",
-    "t": 5.36
+    "w": "gains",
+    "t": 4.28
    },
    {
     "w": "et",
-    "t": 6.16
+    "t": 4.63
    },
    {
-    "w": "l'annuaire",
-    "t": 6.23
+    "w": "votre",
+    "t": 4.69
    },
    {
-    "w": "des",
-    "t": 6.68
+    "w": "kit",
+    "t": 5.03
    },
    {
-    "w": "membres",
-    "t": 6.76
+    "w": "de",
+    "t": 5.23
+   },
+   {
+    "w": "communication",
+    "t": 5.33
    }
   ]
  },
  {
   "scene": "niveaux",
-  "text": "Plus vous recommandez, plus vous montez de niveau.",
+  "text": "Plus vous recommandez, plus vous montez de niveau, jusqu'à partenaire cadre.",
   "at": 0.4,
-  "from": 47.26,
-  "to": 49.37,
+  "from": 49.47,
+  "to": 53.13,
   "words": [
    {
     "w": "Plus",
@@ -677,31 +705,43 @@ export const VO_LINES: VoLine[] = [
    },
    {
     "w": "vous",
-    "t": 0.58
+    "t": 0.57
    },
    {
     "w": "recommandez",
-    "t": 0.72
+    "t": 0.74
    },
    {
     "w": "plus",
-    "t": 1.55
+    "t": 1.58
    },
    {
     "w": "vous",
-    "t": 1.72
+    "t": 1.76
    },
    {
     "w": "montez",
-    "t": 1.89
+    "t": 1.88
    },
    {
     "w": "de",
-    "t": 2.06
+    "t": 2.12
    },
    {
     "w": "niveau",
-    "t": 2.19
+    "t": 2.23
+   },
+   {
+    "w": "jusqu'à",
+    "t": 2.74
+   },
+   {
+    "w": "partenaire",
+    "t": 3.17
+   },
+   {
+    "w": "cadre",
+    "t": 3.67
    }
   ]
  },
@@ -709,8 +749,8 @@ export const VO_LINES: VoLine[] = [
   "scene": "cta",
   "text": "Rejoignez le Cercle 360. Gratuit, sans engagement.",
   "at": 0.4,
-  "from": 49.72,
-  "to": 53.15,
+  "from": 53.44,
+  "to": 57.03,
   "words": [
    {
     "w": "Rejoignez",
@@ -718,11 +758,11 @@ export const VO_LINES: VoLine[] = [
    },
    {
     "w": "le",
-    "t": 0.95
+    "t": 0.89
    },
    {
     "w": "Cercle",
-    "t": 1.01
+    "t": 0.98
    },
    {
     "w": "360",
@@ -730,40 +770,40 @@ export const VO_LINES: VoLine[] = [
    },
    {
     "w": "Gratuit",
-    "t": 2.48
+    "t": 2.61
    },
    {
     "w": "sans",
-    "t": 3.0
+    "t": 3.16
    },
    {
     "w": "engagement",
-    "t": 3.29
+    "t": 3.44
    }
   ]
  },
  {
   "scene": "cta",
   "text": "Rendez-vous sur easyvirtual.tours.",
-  "at": 4.0,
-  "from": 53.36,
-  "to": 55.3,
+  "at": 4.2,
+  "from": 57.26,
+  "to": 59.2,
   "words": [
    {
     "w": "Rendez",
-    "t": 4.03
+    "t": 4.23
    },
    {
     "w": "vous",
-    "t": 4.35
+    "t": 4.56
    },
    {
     "w": "sur",
-    "t": 4.45
+    "t": 4.67
    },
    {
     "w": "easyvirtual.tours",
-    "t": 4.75
+    "t": 4.99
    }
   ]
  }

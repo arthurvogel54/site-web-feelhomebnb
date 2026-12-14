@@ -124,16 +124,15 @@ export const Icon: React.FC<{ name: IconName; size: number; color?: string }> = 
 );
 
 /* ------------------------------------------------------------------ */
-/* easyBear — PNG fournis dans assets/ (aucune déformation)            */
+/* easyBear — poses fournies dans assets/ (aucune déformation)         */
 /* ------------------------------------------------------------------ */
-export type Pose = "victoire" | "allonge" | "camera360" | "pouce" | "montre";
-const FALLBACK = "easybear-camera360.png";
+export type Pose = "victoire" | "allonge" | "camera360" | "pouce" | "montre" | "photo";
 
-/** fichier de la pose s'il est présent dans assets/, sinon l'ours caméra fourni */
+/** fichier de la pose (webp ou png) présent dans assets/ */
 export const bearFile = (pose: Pose) => {
-  const wanted = `easybear-${pose}.png`;
   const files = getStaticFiles().map((f) => f.name);
-  return files.includes(wanted) ? wanted : FALLBACK;
+  for (const ext of ["webp", "png"]) if (files.includes(`easybear-${pose}.${ext}`)) return `easybear-${pose}.${ext}`;
+  return "easybear-camera360.webp";
 };
 
 export const Bear: React.FC<{
@@ -230,5 +229,139 @@ export const ListItem: React.FC<{ text: string; kind: "check" | "x"; at: number;
         </div>
       </div>
     </Reveal>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* Cadre de scène : grille commune (marges, titre, pied de page)       */
+/* ------------------------------------------------------------------ */
+export const GRID = (sq: boolean) =>
+  sq
+    ? { mx: 72, kickerTop: 62, titleTop: 92, titleSize: 50, contentTop: 196, contentBottom: 118, footerBottom: 40 }
+    : { mx: 120, kickerTop: 84, titleTop: 118, titleSize: 64, contentTop: 250, contentBottom: 150, footerBottom: 56 };
+
+export const Frame: React.FC<{
+  bg: "white" | "grey" | "orange";
+  index: number; // 1..n
+  total: number;
+  kicker: string;
+  title?: React.ReactNode;
+  /** titre court pour le format carré (évite un titre sur deux lignes) */
+  titleSq?: React.ReactNode;
+  titleAt?: number;
+  children: React.ReactNode;
+  deco?: boolean;
+}> = ({ bg, index, total, kicker, title: titleWide, titleSq, titleAt = 2, children, deco = true }) => {
+  const { sq } = useLayout();
+  const title = sq && titleSq ? titleSq : titleWide;
+  const g = GRID(sq);
+  const f = useCurrentFrame();
+  const onOrange = bg === "orange";
+  const background = onOrange ? COLORS.orange : bg === "grey" ? COLORS.bg2 : COLORS.white;
+  const ink = onOrange ? COLORS.white : COLORS.text;
+  const decoS = interpolate(f, [0, 40], [0.92, 1], clamp);
+  return (
+    <div style={{ position: "absolute", inset: 0, background, overflow: "hidden" }}>
+      {deco && (
+        <div
+          style={{
+            position: "absolute",
+            right: sq ? -260 : -220,
+            bottom: sq ? -300 : -360,
+            width: sq ? 760 : 980,
+            height: sq ? 760 : 980,
+            borderRadius: "50%",
+            background: onOrange ? "rgba(255,255,255,0.08)" : bg === "grey" ? COLORS.white : COLORS.bg2,
+            scale: `${decoS}`,
+          }}
+        />
+      )}
+      {/* surtitre + titre */}
+      <div style={{ position: "absolute", left: g.mx, right: g.mx, top: g.kickerTop }}>
+        <Reveal at={0} dy={14}>
+          <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: sq ? 18 : 20, letterSpacing: "0.16em", textTransform: "uppercase", color: onOrange ? COLORS.white : COLORS.orange }}>
+            {String(index).padStart(2, "0")} · {kicker}
+          </div>
+        </Reveal>
+      </div>
+      {title && (
+        <div style={{ position: "absolute", left: g.mx, right: g.mx, top: g.titleTop }}>
+          <Reveal at={titleAt}>
+            <Title size={g.titleSize} color={ink} style={{ whiteSpace: "nowrap" }}>
+              {title}
+            </Title>
+          </Reveal>
+        </div>
+      )}
+      {/* zone de contenu */}
+      <div style={{ position: "absolute", left: g.mx, right: g.mx, top: title ? g.contentTop : g.kickerTop + 40, bottom: g.contentBottom }}>{children}</div>
+      {/* pied de page */}
+      <div
+        style={{
+          position: "absolute",
+          left: g.mx,
+          right: g.mx,
+          bottom: g.footerBottom,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          borderTop: `2px solid ${onOrange ? "rgba(255,255,255,0.35)" : COLORS.line}`,
+          paddingTop: sq ? 12 : 16,
+          fontFamily: FONT,
+          fontWeight: 800,
+          fontSize: sq ? 16 : 18,
+          letterSpacing: "0.12em",
+          textTransform: "uppercase",
+          color: onOrange ? "rgba(255,255,255,0.85)" : COLORS.muted,
+        }}
+      >
+        <span>easyVirtual.tours · Le Cercle 360</span>
+        <span>
+          <span style={{ color: onOrange ? COLORS.white : COLORS.orange }}>{String(index).padStart(2, "0")}</span> / {String(total).padStart(2, "0")}
+        </span>
+      </div>
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* Fenêtre de navigateur stylisée (captures du site)                   */
+/* ------------------------------------------------------------------ */
+export const Browser: React.FC<{ width: number; height: number; url: string; children: React.ReactNode }> = ({ width, height, url, children }) => (
+  <div style={{ width, height, borderRadius: RADIUS, overflow: "hidden", boxShadow: SHADOW, background: COLORS.white, display: "flex", flexDirection: "column" }}>
+    <div style={{ height: 46, flexShrink: 0, background: COLORS.text, display: "flex", alignItems: "center", gap: 9, padding: "0 18px" }}>
+      {[COLORS.orange, "#5a5a5a", "#5a5a5a"].map((c, i) => (
+        <div key={i} style={{ width: 12, height: 12, borderRadius: 6, background: c }} />
+      ))}
+      <div style={{ marginLeft: 16, flex: 1, height: 28, borderRadius: 14, background: "#333", display: "flex", alignItems: "center", padding: "0 14px", fontFamily: FONT, fontWeight: 500, fontSize: 15, color: "#cfcfcf" }}>{url}</div>
+    </div>
+    <div style={{ position: "relative", flex: 1, overflow: "hidden" }}>{children}</div>
+  </div>
+);
+
+/** compteur numérique qui monte de 0 à `to` entre deux frames */
+export const useCount = (to: number, from: number, dur: number) => {
+  const f = useCurrentFrame();
+  const t = interpolate(f, [from, from + dur], [0, 1], clamp);
+  return Math.round(to * (1 - Math.pow(1 - t, 3)));
+};
+
+/* ------------------------------------------------------------------ */
+/* Illustration plate : panneau teinté, anneaux, grande pastille        */
+/* ------------------------------------------------------------------ */
+export const Illu: React.FC<{ icon: IconName; size?: number; mark?: string; style?: React.CSSProperties; active?: boolean }> = ({ icon, size = 120, mark, style, active = true }) => {
+  const f = useCurrentFrame();
+  const tint = "rgba(255,102,0,0.08)";
+  return (
+    <div style={{ position: "relative", borderRadius: 20, background: tint, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", minHeight: size * 1.4, ...style }}>
+      {mark && (
+        <div style={{ position: "absolute", right: size * 0.12, bottom: -size * 0.28, fontFamily: FONT, fontWeight: 900, fontSize: size * 1.25, lineHeight: 1, color: "rgba(255,102,0,0.12)" }}>{mark}</div>
+      )}
+      <div style={{ position: "absolute", width: size * 2.1, height: size * 2.1, borderRadius: "50%", border: "2px solid rgba(255,102,0,0.14)" }} />
+      <div style={{ position: "absolute", width: size * 1.55, height: size * 1.55, borderRadius: "50%", border: "3px dashed rgba(255,102,0,0.35)", rotate: `${f * 0.4}deg` }} />
+      <div style={{ width: size, height: size, borderRadius: "50%", background: COLORS.white, boxShadow: SHADOW, display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
+        <Pastille icon={icon} size={size * 0.72} bg={active ? COLORS.orange : COLORS.bg2} fg={active ? COLORS.white : COLORS.muted} />
+      </div>
+    </div>
   );
 };

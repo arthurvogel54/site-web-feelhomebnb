@@ -1,80 +1,35 @@
 import React from "react";
-import { AbsoluteFill, Audio, getStaticFiles, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, getStaticFiles, interpolate, Sequence, staticFile } from "remotion";
 import { TransitionPresentation, TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { slide } from "@remotion/transitions/slide";
 import { wipe } from "@remotion/transitions/wipe";
-import { useLayout } from "./components/kit";
 import { S1Accroche } from "./scenes/S1Accroche";
 import { S2Constat } from "./scenes/S2Constat";
 import { S3Gratuit } from "./scenes/S3Gratuit";
-import { S4Metiers } from "./scenes/S4Metiers";
-import { S5Etapes } from "./scenes/S5Etapes";
-import { S6Espace } from "./scenes/S6Espace";
-import { S7Niveaux } from "./scenes/S7Niveaux";
-import { S8Cta } from "./scenes/S8Cta";
-import { COLORS, FONT, FPS } from "./theme";
-import { CAPTIONS, SCENES, sceneFrames, sceneStart, TOTAL_FRAMES, TRANSITION } from "./timings";
+import { S4Gains } from "./scenes/S4Gains";
+import { S5Metiers } from "./scenes/S5Metiers";
+import { S6Etapes } from "./scenes/S6Etapes";
+import { S7Site } from "./scenes/S7Site";
+import { S8Niveaux } from "./scenes/S8Niveaux";
+import { S9Cta } from "./scenes/S9Cta";
+import { COLORS, FPS } from "./theme";
+import { SCENES, sceneFrames, sceneStart, TOTAL_FRAMES, TRANSITION } from "./timings";
 import { VO_FILE, VO_LINES } from "./vo";
 
-/** sous-titres incrustés désactivés : la voix off porte le message (passer à true pour les réafficher) */
-const SHOW_SUBTITLES = false;
+export const COMPONENTS = [S1Accroche, S2Constat, S3Gratuit, S4Gains, S5Metiers, S6Etapes, S7Site, S8Niveaux, S9Cta];
 
-const COMPONENTS = [S1Accroche, S2Constat, S3Gratuit, S4Metiers, S5Etapes, S6Espace, S7Niveaux, S8Cta];
-
-// transition à la sortie de chaque scène (nette, 12 frames)
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// transitions courtes et sobres entre scènes (12 frames)
 const PRESENTATIONS: TransitionPresentation<any>[] = [
   wipe({ direction: "from-left" }),
   slide({ direction: "from-right" }),
-  slide({ direction: "from-right" }),
+  wipe({ direction: "from-left" }),
   fade(),
   slide({ direction: "from-right" }),
   slide({ direction: "from-right" }),
+  fade(),
   wipe({ direction: "from-left" }),
 ];
-
-/** sous-titres incrustés : la vidéo se comprend sans le son */
-const Subtitles: React.FC = () => {
-  const f = useCurrentFrame();
-  const { sq } = useLayout();
-  const t = f / FPS;
-  let text = "";
-  let a = 0;
-  let b = 0;
-  SCENES.forEach((s, i) => {
-    const start = sceneStart(i) / FPS;
-    for (const [c0, c1, txt] of CAPTIONS[s.id]) {
-      if (t >= start + c0 && t < start + c1) {
-        text = txt;
-        a = start + c0;
-        b = start + c1;
-      }
-    }
-  });
-  if (!text) return null;
-  const op = Math.min(interpolate(t, [a, a + 0.15], [0, 1]), interpolate(t, [b - 0.15, b], [1, 0]));
-  return (
-    <div style={{ position: "absolute", left: 0, right: 0, bottom: sq ? 34 : 44, display: "flex", justifyContent: "center", opacity: op }}>
-      <div
-        style={{
-          maxWidth: sq ? 940 : 1500,
-          background: COLORS.text,
-          color: COLORS.white,
-          fontFamily: FONT,
-          fontWeight: 500,
-          fontSize: sq ? 28 : 34,
-          lineHeight: 1.3,
-          textAlign: "center",
-          padding: sq ? "10px 22px" : "12px 28px",
-          borderRadius: 14,
-        }}
-      >
-        {text}
-      </div>
-    </div>
-  );
-};
 
 /* ------------------------------------------------------------------ */
 /* Son : voix off (Camille), musique originale, bruitages              */
@@ -136,7 +91,6 @@ export const Cercle360Explainer: React.FC = () => (
         );
       })}
     </TransitionSeries>
-    {SHOW_SUBTITLES && <Subtitles />}
     <Sound />
   </AbsoluteFill>
 );
